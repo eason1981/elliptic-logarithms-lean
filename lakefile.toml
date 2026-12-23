@@ -20,3 +20,8 @@ globs = ["DLog.+"]
 name = "MathProofs"
 srcDir = "."
 globs = ["MathProofs.+"]
+
+[[lean_lib]]
+name = "Example"
+srcDir = "."
+globs = ["Example.+"]
