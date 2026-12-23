@@ -44,6 +44,8 @@ theorem one_step (h : Supports c) (x y : Data) (i r M : ℕ) (s : Pile)
   refine t.weaken ?_ ?_
   · omega
   · simp only [mass_cons,Nat.add_mul,one_mul]
+    generalize budget M = B at *
+    generalize fee (2*M+2) = Fe at *
     omega
 
 def state (x : Data) (n i : ℕ) (v : Run) (s : Pile) :=
@@ -89,7 +91,9 @@ theorem walk (h : Supports c) (x : Data) (u : Run) (n i M : ℕ) (s : Pile)
     apply e.weaken
     · change z.ticks*budget M+budget M-1+j+1+(r.ticks-u.ticks)*budget M ≤ _
       omega
-    · omega
+    · generalize budget M = B at *
+      generalize fee (2*M+2) = Fe at *
+      omega
 
 end ECDLP.BitStacks
 

@@ -80,6 +80,8 @@ theorem Supports.collect (p : Supports c) (q : Supports d) (r : Supports e) :
     have yv := wire_len v.out
     simp only [Nat.add_mul,one_mul,mass_cons,List.length_nil]
     dsimp only [a,u,v,n] at *
+    generalize budget M = B at *
+    generalize fee (2*M+2) = Fe at *
     omega
 
 end ECDLP.BitStacks

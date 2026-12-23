@@ -57,6 +57,8 @@ theorem Supports.choose (p : Supports c) (q : Supports d) (r : Supports e) :
     dsimp only [z,a] at *
     omega
   · simp only [mass_cons,Nat.add_mul,one_mul]
+    generalize budget M = B at *
+    generalize fee (2*M+2) = Fe at *
     omega
 
 theorem Supports.seq (p : Supports c) (q : Supports d) : Supports (.seq c d) := by
@@ -81,6 +83,8 @@ theorem Supports.pair (p : Supports c) (q : Supports d) : Supports (.pair c d) :
   · have f := (d.eval x).fits
     have g := wire_len (d.eval x).out
     simp only [mass_cons,Nat.add_mul,one_mul]
+    generalize budget M = B at *
+    generalize fee (2*M+2) = Fe at *
     omega
 
 end ECDLP.BitStacks
