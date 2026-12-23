@@ -9,7 +9,7 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 [[lean_lib]]
 name = "Review"
 srcDir = "."
-globs = ["Review.formal.+", "Review.checks.+"]
+globs = ["Review.formal.+", "Review.checks.Index", "Review.checks.Closure"]
 
 [[lean_lib]]
 name = "DLog"
